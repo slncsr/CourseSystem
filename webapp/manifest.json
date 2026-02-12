@@ -1,0 +1,196 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "zsccoursesystem",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.17.3",
+      "toolsId": "d7d2be73-496c-4e03-83f3-40cee95466e6"
+    },
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": {
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zsc_ui_course_system_o4/srvd/sap/zsc_ui_course_system/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "zcoursesys-monitor": {
+          "semanticObject": "zcoursesys",
+          "action": "monitor",
+          "title": "{{zcoursesys-monitor.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        },
+        "zsccoursesys-monitor": {
+          "semanticObject": "zsccoursesys",
+          "action": "monitor",
+          "title": "{{zsccoursesys-monitor.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.14",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zsccoursesystem.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ZSC_C_CentersTPList",
+          "target": "ZSC_C_CentersTPList"
+        },
+        {
+          "pattern": "ZSC_C_CentersTP({key}):?query:",
+          "name": "ZSC_C_CentersTPObjectPage",
+          "target": "ZSC_C_CentersTPObjectPage"
+        },
+        {
+          "pattern": "ZSC_C_CentersTP({key})/_Courses({key2}):?query:",
+          "name": "ZSC_C_CoursesTPObjectPage",
+          "target": "ZSC_C_CoursesTPObjectPage"
+        }
+      ],
+      "targets": {
+        "ZSC_C_CentersTPList": {
+          "type": "Component",
+          "id": "ZSC_C_CentersTPList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ZSC_C_CentersTP",
+              "variantManagement": "Page",
+              "navigation": {
+                "ZSC_C_CentersTP": {
+                  "detail": {
+                    "route": "ZSC_C_CentersTPObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZSC_C_CentersTPObjectPage": {
+          "type": "Component",
+          "id": "ZSC_C_CentersTPObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZSC_C_CentersTP",
+              "navigation": {
+                "_Courses": {
+                  "detail": {
+                    "route": "ZSC_C_CoursesTPObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ZSC_C_CoursesTPObjectPage": {
+          "type": "Component",
+          "id": "ZSC_C_CoursesTPObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/ZSC_C_CentersTP/_Courses"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
